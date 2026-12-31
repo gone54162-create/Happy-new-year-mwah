@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<title>Happy New Year — MWAH</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0,#302044 0,#11101a 42%,#08080d 100%);color:#f7f1ff;font-family:Georgia,serif;display:grid;place-items:center;padding:24px}.wrap{width:min(760px,100%);text-align:center}.eyebrow{font:600 11px/1.4 system-ui;letter-spacing:.32em;text-transform:uppercase;color:#c9a8ef}.letter{border:1px solid #ffffff24;background:#ffffff0b;backdrop-filter:blur(14px);border-radius:24px;padding:clamp(28px,7vw,58px);box-shadow:0 24px 90px #0008}.letter h1{font-size:clamp(42px,9vw,76px);font-weight:400;line-height:.98;margin:18px 0}.letter p{font:16px/1.8 system-ui;color:#d8cfe2;max-width:520px;margin:20px auto 28px}.open{border:0;border-radius:999px;padding:15px 26px;background:#d7b4ff;color:#21132d;font:700 13px system-ui;letter-spacing:.08em;cursor:pointer}.open:hover{transform:translateY(-2px)}.hidden{display:none}.reveal{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.photo{width:100%;max-height:520px;object-fit:contain;border-radius:18px;margin:24px 0 8px;background:#17121f}.message{font-size:clamp(30px,7vw,54px);font-weight:400;margin:16px 0}.sub{font:14px/1.7 system-ui;color:#c9bdd4}.memes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:24px}.memes video{width:100%;border-radius:14px;background:#17121f}.note{font:12px/1.6 system-ui;color:#9f91ac;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="letter" id="letter">
+<div class="eyebrow">A tiny time capsule · 2027</div>
+<h1>Before the<br>chaos begins…</h1>
+<p>One little letter. A few questionable decisions. And a whole new year waiting on the other side.</p>
+<button class="open" id="open">OPEN THE LETTER ✦</button>
+</section>
+<section id="reveal" class="hidden">
+<div class="eyebrow">01 · A new chapter</div>
+<h2 class="message">HAPPY NEW YEAR ✨</h2>
+<p class="sub">Wishing you more plot twists, better memories, and absolutely elite levels of nonsense.</p>
+<img class="photo" src="new-year.jpg" alt="Your New Year photo" onerror="this.style.display='none'">
+<div class="eyebrow" style="margin-top:28px">02 · The annual brain-cell shortage</div>
+<div class="memes" id="memes"></div>
+<p class="note" id="note">The meme reel will appear here once the clips are added.</p>
+</section>
+</main>
+<script>
+const clips = [
+  // Add uploaded video paths here, e.g. "memes/meme-1.mp4"
+];
+document.getElementById('open').addEventListener('click', async () => {
+  document.getElementById('letter').classList.add('hidden');
+  const reveal = document.getElementById('reveal');
+  reveal.classList.remove('hidden');
+  reveal.classList.add('reveal');
+  const grid = document.getElementById('memes');
+  clips.forEach((src) => {
+    const video = document.createElement('video');
+    video.src = src; video.controls = true; video.playsInline = true;
+    video.autoplay = true; video.loop = true; video.muted = false;
+    grid.appendChild(video);
+    video.play().catch(() => { video.muted = true; video.play().catch(()=>{}); });
+  });
+  if (clips.length) document.getElementById('note').textContent = 'All clips start together when the letter opens. If your browser blocks sound, tap a video once.';
+});
+</script>
+</body>
+</html>
